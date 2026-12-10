@@ -5,6 +5,7 @@ import re
 ROOT = Path(__file__).resolve().parent
 SITE = "https://homsic.com"
 ESTIMATOR_URL = "https://aryan-homesic.github.io/homesic-kitchen-estimator/"
+WARDROBE_URL = "https://aryan-homesic.github.io/homesic-wardrobe-estimator/"
 PRESS = [
     dict(name="Fox Story India", logo="fox.png", date="27 October 2025",
          title="Homesic Interiors & Design Pvt. Ltd.: Turning Every Dream House into Reality",
@@ -412,7 +413,7 @@ def header(active, root):
         <span class="nav-parent {navcls("estimators")}" tabindex="0">Estimators</span>
         <div class="dropdown estimator-drop">
           <a href="{ESTIMATOR_URL}" target="_blank" rel="noopener">Kitchen cost estimator</a>
-          <span class="dropdown-note">Wardrobe estimator · coming soon</span>
+          <a href="{WARDROBE_URL}" target="_blank" rel="noopener">Wardrobe cost estimator</a>
         </div>
       </div>
       <div class="nav-item">
@@ -431,7 +432,7 @@ def header(active, root):
   <nav aria-label="Mobile navigation">
     <a href="{root}projects/">Work</a>
     <details><summary>Services</summary>{services}</details>
-    <details><summary>Estimators</summary><div class="menu-estimators"><a class="menu-estimator" href="https://aryan-homesic.github.io/homesic-kitchen-estimator/" target="_blank" rel="noopener"><span class="menu-est-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h2M12 11h2M16 11h0M8 15h2M12 15h2M16 15h0"/></svg></span><span><b>Kitchen Estimator</b><small>Get a free price</small></span><em>Open</em></a><div class="menu-estimator is-disabled"><span class="menu-est-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16v12H4zM8 7V5h8v2M8 12h8M8 15h5"/></svg></span><span><b>Wardrobe Estimator</b><small>Coming later</small></span><em>Unavailable</em></div></div></details>
+    <details><summary>Estimators</summary><div class="menu-estimators"><a class="menu-estimator" href="https://aryan-homesic.github.io/homesic-kitchen-estimator/" target="_blank" rel="noopener"><span class="menu-est-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h2M12 11h2M16 11h0M8 15h2M12 15h2M16 15h0"/></svg></span><span><b>Kitchen Estimator</b><small>Get a free price</small></span><em>Open</em></a><a class="menu-estimator" href="{WARDROBE_URL}" target="_blank" rel="noopener"><span class="menu-est-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16v12H4zM8 7V5h8v2M8 12h8M8 15h5"/></svg></span><span><b>Wardrobe Estimator</b><small>Get a free price</small></span><em>Open</em></a></div></details>
     <details><summary>Cities</summary>{cities}</details>
     <a href="{root}about/">About</a>
     <a href="{root}press/">Press</a>

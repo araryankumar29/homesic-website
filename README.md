@@ -41,7 +41,7 @@ Source: current homsic.com pages and the archived older HOMESIC site. The 275+ A
 - Header: logo and wordmark on the left, menu button on the far right, and a green WhatsApp glyph inside a white circle with a black border immediately beside the menu. Both controls are 44px.
 - Home: compact 2×2 square card grids for work, services, projects and payment; no horizontal card rows. The three service cards use a compact equal 110px height instead of square cards.
 - The four payment stages sit in a compact 2×2 grid on mobile and four columns on desktop; each box opens a dialog with the stage detail from the company pricing guide. Mobile boxes are 119px tall with no empty square space; desktop stage titles are 28px.
-- The Kitchen Estimator is a white card with a black outline and the small line “Get a Free Price”; it is the active calculator. The Wardrobe Estimator is disabled and marked “Coming later”.
+- Both estimator cards are live. Kitchen opens the kitchen quote builder; Wardrobe opens the separate Hinged Wardrobe Quote Builder. Both show “Get a Free Price” on mobile and “Open Estimator” on desktop.
 - Image captions on work, project and render cards use compact 48px white glass panels on mobile; the category and title fill the label without empty height.
 - Primary buttons across the site use the same light-rose fill and dark text as the hero buttons; no black filled CTA remains.
 - The six-step studio process is a compact full-width row per step: number and illustration on the left, a larger step title and a wide description on the right. Step 06 covers preventive servicing and replacement.
@@ -103,10 +103,10 @@ It is linked from:
 
 - The hero
 - The Estimators section on the home page
-- The Estimators menu
+- The Estimators menu, including the live wardrobe link
 - The footer
 
-The estimator cards use the supplied kitchen and wardrobe illustrations on both desktop and mobile. Desktop uses the chosen Option 4 soft-fade image with a bottom white gradient label. Mobile uses two compact image cards with white bottom labels: Kitchen Estimator is active with “Get a Free Price”, Wardrobe Estimator is disabled with “Coming later”. No fake link is attached to wardrobe.
+The estimator cards use the supplied kitchen and wardrobe illustrations on both desktop and mobile. Desktop uses the chosen Option 4 soft-fade image with a bottom white gradient label. Mobile uses two compact image cards with white bottom labels. Both are live: Kitchen Estimator and Wardrobe Estimator open their respective GitHub Pages apps.
 
 ## Payments and warranty
 
