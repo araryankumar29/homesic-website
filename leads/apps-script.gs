@@ -66,6 +66,7 @@ function doPost(e) {
       if (key === 'received') return rowIndex ? sheet.getRange(rowIndex, 1).getValue() : now;
       if (key === 'updated') return now;
       if (key === 'total') return Number(data.total) || '';
+      if (key === 'phone') return "'" + clean(data.phone);   // always text: keeps leading 0 / +
       return safe(data[key]);
     });
 
@@ -107,7 +108,7 @@ function tidyRow(sheet, row) {
   sheet.getRange(row, 1, 1, COLUMNS.length)
     .setWrapStrategy(SpreadsheetApp.WrapStrategy.CLIP)
     .setVerticalAlignment('top');
-  sheet.setRowHeight(row, 21);
+  sheet.setRowHeightsForced(row, 1, 21);   // forced: line breaks would otherwise auto-grow it
 }
 
 // Run once from the editor to tidy rows that arrived before tidyRow existed.
