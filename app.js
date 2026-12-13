@@ -9,6 +9,45 @@ const bookingSuccess = document.getElementById('bookingSuccess');
 const toast = document.getElementById('toast');
 let toastTimer;
 
+/* ---------------------------------------------------------------
+   LEADS: every form posts to the shared Google Sheet (leads/SETUP.md).
+   Leave endpoint empty to keep the preview behaviour (nothing sent).
+   --------------------------------------------------------------- */
+const LEADS = {
+  endpoint: '',                          // Google Apps Script Web app URL
+  token: 'hs-3ee2dfbd99f469a50e9e593e'   // same as TOKEN in leads/apps-script.gs
+};
+
+function sendLead(data) {
+  if (!LEADS.endpoint) return Promise.resolve('preview');
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), 15000);
+  return fetch(LEADS.endpoint, {
+    method: 'POST',
+    body: JSON.stringify({
+      token: LEADS.token,
+      source: 'Website',
+      ref: 'WEB-' + Date.now().toString(36).toUpperCase(),
+      page: location.pathname,
+      ...data
+    }),
+    signal: ctrl.signal
+  })
+    .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+    .then(j => { if (!j || j.ok !== true) throw new Error('rejected'); return 'sent'; })
+    .finally(() => clearTimeout(timer));
+}
+
+function setBusy(form, busy, label) {
+  const btn = form.querySelector('button[type="submit"]');
+  if (!btn) return;
+  if (busy) { btn.dataset.label = btn.textContent; btn.textContent = label; }
+  else if (btn.dataset.label) btn.textContent = btn.dataset.label;
+  btn.disabled = busy;
+}
+
+const SEND_FAILED = 'We could not send this. Please try again, or WhatsApp us on +91 85270 25058.';
+
 function showToast(message) {
   toast.textContent = message;
   toast.classList.add('on');
@@ -86,9 +125,28 @@ bookingForm.addEventListener('submit', e => {
   if (!name.value.trim()) { bookingError.textContent = 'Please add your name.'; name.focus(); return; }
   if (phone.value.replace(/\D/g, '').length < 10) { bookingError.textContent = 'Please add a phone number with at least 10 digits.'; phone.focus(); return; }
   if (date.value && date.value < localISODate(new Date())) { bookingError.textContent = 'Please choose today or a later date.'; date.focus(); return; }
-  bookingForm.hidden = true;
-  bookingSuccess.hidden = false;
-  showToast('Call request saved for this preview.');
+  if (bookingForm.dataset.sending) return;
+  bookingForm.dataset.sending = '1';
+  setBusy(bookingForm, true, 'Sending…');
+  const note = document.getElementById('bookingNote');
+  sendLead({
+    form: 'Book a call',
+    name: name.value.trim(),
+    phone: phone.value.trim(),
+    city: city.value,
+    date: date.value,
+    time: time.value,
+    message: note ? note.value.trim() : ''
+  }).then(result => {
+    bookingForm.hidden = true;
+    bookingSuccess.hidden = false;
+    showToast(result === 'preview' ? 'Call request saved for this preview.' : 'Call request sent.');
+  }).catch(() => {
+    bookingError.textContent = SEND_FAILED;
+  }).finally(() => {
+    delete bookingForm.dataset.sending;
+    setBusy(bookingForm, false);
+  });
 });
 
 document.querySelectorAll('#bookingForm input, #bookingForm select, #bookingForm textarea').forEach(input => {
@@ -108,9 +166,28 @@ if (contactForm) {
     if (!name.value.trim()) { contactError.textContent = 'Please add your name.'; name.focus(); return; }
     if (phone.value.replace(/\D/g, '').length < 10) { contactError.textContent = 'Please add a phone number with at least 10 digits.'; phone.focus(); return; }
     if (!city.value) { contactError.textContent = 'Please choose a city.'; city.focus(); return; }
-    contactForm.hidden = true;
-    contactSuccess.hidden = false;
-    showToast('Enquiry saved for this preview.');
+    if (contactForm.dataset.sending) return;
+    contactForm.dataset.sending = '1';
+    setBusy(contactForm, true, 'Sending…');
+    const field = id => { const el = document.getElementById(id); return el ? el.value.trim() : ''; };
+    sendLead({
+      form: 'Contact enquiry',
+      name: name.value.trim(),
+      phone: phone.value.trim(),
+      email: field('cEmail'),
+      city: city.value,
+      interest: field('cService'),
+      message: field('cMessage')
+    }).then(result => {
+      contactForm.hidden = true;
+      contactSuccess.hidden = false;
+      showToast(result === 'preview' ? 'Enquiry saved for this preview.' : 'Enquiry sent.');
+    }).catch(() => {
+      contactError.textContent = SEND_FAILED;
+    }).finally(() => {
+      delete contactForm.dataset.sending;
+      setBusy(contactForm, false);
+    });
   });
   contactForm.querySelectorAll('input, select, textarea').forEach(input => {
     input.addEventListener('input', () => { contactError.textContent = ''; });
