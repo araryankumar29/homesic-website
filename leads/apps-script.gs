@@ -69,10 +69,12 @@ function doPost(e) {
       return safe(data[key]);
     });
 
-    if (rowIndex) sheet.getRange(rowIndex, 1, 1, row.length).setValues([row]);
-    else sheet.appendRow(row);
+    const updated = !!rowIndex;
+    if (updated) sheet.getRange(rowIndex, 1, 1, row.length).setValues([row]);
+    else { sheet.appendRow(row); rowIndex = sheet.getLastRow(); }
+    tidyRow(sheet, rowIndex);
 
-    return json({ ok: true, updated: !!rowIndex });
+    return json({ ok: true, updated: updated });
   } catch (err) {
     return json({ ok: false, error: String(err) });
   } finally {
@@ -97,6 +99,21 @@ function getSheet() {
     sheet.getRange('M:M').setNumberFormat('#,##,##0');
   }
   return sheet;
+}
+
+// Keeps every lead on one line: long multi-line details are clipped, not wrapped.
+// Click a cell to read all of it in the formula bar.
+function tidyRow(sheet, row) {
+  sheet.getRange(row, 1, 1, COLUMNS.length)
+    .setWrapStrategy(SpreadsheetApp.WrapStrategy.CLIP)
+    .setVerticalAlignment('top');
+  sheet.setRowHeight(row, 21);
+}
+
+// Run once from the editor to tidy rows that arrived before tidyRow existed.
+function tidyAll() {
+  const sheet = getSheet();
+  for (let r = 2; r <= sheet.getLastRow(); r++) tidyRow(sheet, r);
 }
 
 function clean(v) {
