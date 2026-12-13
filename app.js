@@ -14,7 +14,7 @@ let toastTimer;
    Leave endpoint empty to keep the preview behaviour (nothing sent).
    --------------------------------------------------------------- */
 const LEADS = {
-  endpoint: '',                          // Google Apps Script Web app URL
+  endpoint: 'https://script.google.com/macros/s/AKfycbweShh7izjNJV9jyLSBsJ3RIL3WV_gtTRWHxTZnmcNdA_JPgOSxayYgkVhdcuPg0ext1A/exec',
   token: 'hs-3ee2dfbd99f469a50e9e593e'   // same as TOKEN in leads/apps-script.gs
 };
 
