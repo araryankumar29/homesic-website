@@ -4,8 +4,8 @@ import re
 
 ROOT = Path(__file__).resolve().parent
 SITE = "https://homsic.com"
-ESTIMATOR_URL = "https://aryan-homesic.github.io/homesic-kitchen-estimator/"
-WARDROBE_URL = "https://aryan-homesic.github.io/homesic-wardrobe-estimator/"
+ESTIMATOR_URL = "https://araryankumar29.github.io/homesic-kitchen-estimator/"
+WARDROBE_URL = "https://araryankumar29.github.io/homesic-wardrobe-estimator/"
 PRESS = [
     dict(name="Fox Story India", logo="fox.png", date="27 October 2025",
          title="Homesic Interiors & Design Pvt. Ltd.: Turning Every Dream House into Reality",
@@ -432,7 +432,7 @@ def header(active, root):
   <nav aria-label="Mobile navigation">
     <a href="{root}projects/">Work</a>
     <details><summary>Services</summary>{services}</details>
-    <details><summary>Estimators</summary><div class="menu-estimators"><a class="menu-estimator" href="https://aryan-homesic.github.io/homesic-kitchen-estimator/" target="_blank" rel="noopener"><span class="menu-est-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h2M12 11h2M16 11h0M8 15h2M12 15h2M16 15h0"/></svg></span><span><b>Kitchen Estimator</b><small>Get a free price</small></span><em>Open</em></a><a class="menu-estimator" href="{WARDROBE_URL}" target="_blank" rel="noopener"><span class="menu-est-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16v12H4zM8 7V5h8v2M8 12h8M8 15h5"/></svg></span><span><b>Wardrobe Estimator</b><small>Get a free price</small></span><em>Open</em></a></div></details>
+    <details><summary>Estimators</summary><div class="menu-estimators"><a class="menu-estimator" href="https://araryankumar29.github.io/homesic-kitchen-estimator/" target="_blank" rel="noopener"><span class="menu-est-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h2M12 11h2M16 11h0M8 15h2M12 15h2M16 15h0"/></svg></span><span><b>Kitchen Estimator</b><small>Get a free price</small></span><em>Open</em></a><a class="menu-estimator" href="{WARDROBE_URL}" target="_blank" rel="noopener"><span class="menu-est-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16v12H4zM8 7V5h8v2M8 12h8M8 15h5"/></svg></span><span><b>Wardrobe Estimator</b><small>Get a free price</small></span><em>Open</em></a></div></details>
     <details><summary>Cities</summary>{cities}</details>
     <a href="{root}about/">About</a>
     <a href="{root}press/">Press</a>
@@ -475,7 +475,7 @@ def booking_dialog(root):
     <button class="btn" type="submit">Request this call</button>
     <p class="dialog-small">We confirm the slot on WhatsApp. Prefer to write? <a href="{root}contact-us/">Send an enquiry</a> or call <a href="tel:+918527025058">+91 85270 25058</a>.</p>
   </form>
-  <div class="dialog-success" id="bookingSuccess" hidden><h4>Call requested.</h4><p>We will confirm your preferred date and time on WhatsApp within one working day.</p><div class="booking-estimator-prompt"><p class="dialog-kicker">While you wait</p><h4>Get a free kitchen price.</h4><p>The Kitchen Estimator uses your room measurements, layout and finishes to give you an indicative price in a few minutes. No payment and no commitment.</p><a class="btn" href="https://aryan-homesic.github.io/homesic-kitchen-estimator/" target="_blank" rel="noopener">Open Kitchen Estimator</a></div></div>
+  <div class="dialog-success" id="bookingSuccess" hidden><h4>Call requested.</h4><p>We will confirm your preferred date and time on WhatsApp within one working day.</p><div class="booking-estimator-prompt"><p class="dialog-kicker">While you wait</p><h4>Get a free kitchen price.</h4><p>The Kitchen Estimator uses your room measurements, layout and finishes to give you an indicative price in a few minutes. No payment and no commitment.</p><a class="btn" href="https://araryankumar29.github.io/homesic-kitchen-estimator/" target="_blank" rel="noopener">Open Kitchen Estimator</a></div></div>
 </dialog>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>'''
 

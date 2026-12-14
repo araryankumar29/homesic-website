@@ -97,7 +97,7 @@ Only name and phone number are required. City, preferred date and preferred time
 
 ## Kitchen estimator
 
-Live link: **https://aryan-homesic.github.io/homesic-kitchen-estimator/**
+Live link: **https://araryankumar29.github.io/homesic-kitchen-estimator/**
 
 It is linked from:
 
