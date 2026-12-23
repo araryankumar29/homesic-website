@@ -28,3 +28,13 @@ if (!calm && 'IntersectionObserver' in window) {
   const seen = new IntersectionObserver((list) => { for (const e of list) if (e.isIntersecting) { e.target.classList.add('in'); seen.unobserve(e.target); } }, { rootMargin: '0px 0px -8% 0px' });
   for (const box of document.querySelectorAll('.items,.ideas,.steps,.pay')) [...box.children].forEach((c, i) => { c.classList.add('wait'); c.style.setProperty('--n', i % 4); seen.observe(c); });
 }
+
+// On a host with no server, the example prices are worked out again here, so a price changed today is already right.
+if ('local' in document.body.dataset) {
+  const { post, setup } = await import(new URL('estimate/ask.js', import.meta.url));
+  if (Object.keys(setup.updated ?? {}).length) {
+    const money = (n) => new Intl.NumberFormat(setup.currency.locale, { style: 'currency', currency: setup.currency.code, maximumFractionDigits: 0 }).format(n);
+    const all = Map.groupBy(document.querySelectorAll('data[value]'), (d) => d.value);
+    for (const [product, places] of all) { const { total } = await (await post('quote', { product, answers: {} })).json(); for (const d of places) d.textContent = money(total); }
+  }
+}
