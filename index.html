@@ -4,6 +4,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <title>First Light has moved</title>
-<script>location.replace('https://first-light-shukra.onrender.com/' + location.pathname.split('/').slice(2).join('/') + location.hash);</script>
+<script>
+// Old addresses open the page that took their place.
+const home = 'https://first-light-shukra.onrender.com/', path = location.pathname.split('/').slice(2).join('/').replace(/index\.html$/, '');
+const rules = [[/^contact-us/, 'contact/'], [/^about/, 'about/'], [/^guides\/bathroom/, 'guides/bathroom/'], [/^guides\/bedroom/, 'guides/bedroom/'], [/^guides\/(living|home)/, 'guides/living-room/'], [/^guides\/modular/, 'guides/kitchen/'], [/^guides\/wardrobe/, 'guides/wardrobe/'],
+  [/^services\/(modular|kitchen)/, 'services/kitchens/'], [/^services\/wardrobe/, 'services/wardrobes/'], [/^services\/living/, 'services/living-rooms/'], [/^services\/bedroom/, 'services/bedrooms/'], [/^services\/bathroom/, 'services/bathrooms/'], [/^services\/home-office/, 'services/study-rooms/'], [/^services\/(home-interior|space)/, 'services/whole-homes/'],
+  [/^(ranchi|jharkhand|bokaro|dhanbad)/, 'cities/ranchi/'], [/^(services|guides|estimate|prices|kitchen-3d|furniture-3d|textures|quotation|studio|contact|cities\/ranchi)(\/|$)/, path]];
+location.replace(home + (rules.find(([old]) => old.test(path))?.[1] ?? '') + location.search + location.hash);
+</script>
 <p>First Light has moved to <a href="https://first-light-shukra.onrender.com/">first-light-shukra.onrender.com</a>.</p>
 </html>
